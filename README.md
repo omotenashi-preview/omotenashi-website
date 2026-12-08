@@ -35,9 +35,9 @@
 
 ## 公開
 
-公開URL: https://fijieeeee.github.io/omotenashi-website/ （2026年12月8日公開・動作確認済み）
+公開URL: https://omotenashi-preview.github.io/omotenashi-website/ （2026年12月8日、確認用Organizationへ移管）
 
-GitHubの公開用リポジトリ: https://github.com/Fijieeeee/omotenashi-website
+GitHubの公開用リポジトリ: https://github.com/omotenashi-preview/omotenashi-website
 
 通常の公開はGitHub Actionsから `dist` を配信します。GitHub PagesのSourceは **GitHub Actions** に設定します。`main` ブランチにpushすると、JavaScript構文確認が成功した後、サイトが自動更新されます。
 

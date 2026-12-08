@@ -5,7 +5,7 @@
 - `index.html` に画像・CSS・JavaScriptを含む静的サイト一式を収録しています。
 - このフォルダはオフライン共有用です。`python3 package_preview.py` で `index.html` を生成します。
 - 通常のWeb公開は、GitHub Actionsがmainブランチの `dist` をGitHub Pagesへ配信します。
-- 公開URL: https://fijieeeee.github.io/omotenashi-website/
+- 公開URL: https://omotenashi-preview.github.io/omotenashi-website/
 - 鮨 赫・鮨 うら山の写真は各公式サイト掲載素材です。鮨 玄のみAI生成の内装イメージです。
 - 会社概要・事業紹介等は仮原稿です。お問い合わせフォームは入力確認用で、外部送信・保存は行いません。
 - ブランド順：鮨 赫 → 鮨 うら山 → 鮨 玄。
