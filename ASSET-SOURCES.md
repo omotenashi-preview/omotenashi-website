@@ -18,8 +18,14 @@ WebP原寸をsource-assetsに保存。配信用にはJPEGへ形式変換。写�
 公式ページ: https://www.sushiurayama.jp/ （表示先 https://sushiurayama.jp/）
 
 - dist/assets/urayama-interior.jpg — ブランド紹介。公式トップページのHero Image。保存元: source-assets/urayama-official_files/img-1-8830d58d.jpg
-- dist/assets/urayama-sushi.jpg — 事業ビジョン。公式サイトの投稿欄に掲載された鮪の握り。保存元: source-assets/urayama-official_files/ig-DfjZMDfy87O.jpg
+- dist/assets/urayama-sushi.jpg — 旧・事業ビジョン（現在は未使用）。公式サイトの投稿欄に掲載された鮪の握り。保存元: source-assets/urayama-official_files/ig-DfjZMDfy87O.jpg
   対応する公式投稿: https://www.instagram.com/p/DfjZMDfy87O/
+
+## ユーザー提供写真
+
+- dist/assets/philosophy-chef.jpg — 2026-12-08に指定されたデスクトップの `1.jpg`（1440 × 1440）を使用。「私たちの想い」とブランド紹介の間に配置。元ファイルをそのままコピーし、CSSでPCは3:1、スマートフォンは16:9にトリミング表示。
+
+- dist/assets/vision-chef.jpg — 2026-12-08に指定されたデスクトップの `2.jpg`（1440 × 1440）を使用。「Our vision」左側の職人写真。元ファイルをそのままコピー。スマートフォンは正方形で全体を表示。
 
 ## 生成画像
 
