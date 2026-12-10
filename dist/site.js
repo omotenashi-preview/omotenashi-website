@@ -32,17 +32,28 @@ syncHeroMotion();
 
 // Japanese copy is the source of truth; text nodes preserve markup and reveal markers.
 const englishCopy = {
-  "株式会社Omotenashiのお問い合わせ窓口。事業承継・M&A、出店物件、その他のご相談と、採用情報への窓口をご案内します。": "Contact Omotenashi about business succession, acquisitions, property opportunities and other enquiries, or visit our careers page.",
-  "飲食店の事業承継・M&A、出店物件についてのご相談をご案内します。株式会社Omotenashiへのお問い合わせはこちらから。": "Enquiries about restaurant succession, acquisitions and properties for new locations. Contact Omotenashi to discuss your plans.",
-  "株式会社Omotenashiの事業内容。飲食店の経営、飲食関連サービス・コンサルティング、不動産の賃貸・管理に関する事業領域をご紹介します。": "Explore Omotenashi’s business areas: restaurant operations, restaurant services and consulting, and property leasing and management.",
-  "株式会社Omotenashiのコーポレートサイト。鮨 赫・鮨 うら山・鮨 玄のブランド紹介、事業内容、採用情報、会社概要をご案内します。": "The corporate website of Omotenashi. Explore Sushi Aka, Sushi Urayama and Sushi Kuro, our business, careers and company information.",
-  "株式会社Omotenashi｜日本の心を、世界の感動へ。": "Omotenashi | The heart of Japan, shared with the world.",
-  "事業内容｜株式会社Omotenashi": "Our business | Omotenashi",
-  "M&A・物件募集｜株式会社Omotenashi": "Partnership | Omotenashi",
-  "お問い合わせ｜株式会社Omotenashi": "Contact | Omotenashi",
+  "採用へのご応募、事業や物件に関するご相談、その他のお問い合わせはこちらへ。": "For job applications, business, property and other enquiries, please use this form.",
+  "お問い合わせの種類で「採用・応募について」を選び、希望店舗・職種やご質問をご記入ください。": "Select Careers & applications, then tell us your preferred restaurant, role or questions.",
+  "お店の雰囲気と仕事内容をご覧いただき、ご応募・ご相談はお問い合わせフォームへお進みください。": "Explore each restaurant and its roles, then use our contact form to apply or ask a question.",
+  "応募・採用のお問い合わせ": "Apply or enquire",
+  "鮨 玄への応募・採用のお問い合わせ": "Apply to or enquire about careers at Sushi Kuro",
+  "鮨 うら山 本店への応募・採用のお問い合わせ": "Apply to or enquire about careers at Sushi Urayama",
+  "採用・応募について": "Careers & applications",
+  "希望店舗": "Preferred restaurant",
+  "未定・相談したい": "Undecided / I would like to discuss",
+
+  "株式会社 Omotenashiのお問い合わせ窓口。事業承継・M&A、出店物件、その他のご相談と、採用情報への窓口をご案内します。": "Contact Omotenashi about business succession, acquisitions, property opportunities and other enquiries, or visit our careers page.",
+  "飲食店の事業承継・M&A、出店物件についてのご相談をご案内します。株式会社 Omotenashiへのお問い合わせはこちらから。": "Enquiries about restaurant succession, acquisitions and properties for new locations. Contact Omotenashi to discuss your plans.",
+  "株式会社 Omotenashiの事業内容。飲食店の経営、飲食関連サービス・コンサルティング、不動産の賃貸・管理に関する事業領域をご紹介します。": "Explore Omotenashi’s business areas: restaurant operations, restaurant services and consulting, and property leasing and management.",
+  "株式会社 Omotenashiのコーポレートサイト。鮨 赫・鮨 うら山・鮨 玄のブランド紹介、事業内容、採用情報、会社概要をご案内します。": "The corporate website of Omotenashi. Explore Sushi Aka, Sushi Urayama and Sushi Kuro, our business, careers and company information.",
+  "株式会社 Omotenashi｜日本の心を、世界の感動へ。": "Omotenashi | The heart of Japan, shared with the world.",
+  "事業内容｜株式会社 Omotenashi": "Our business | Omotenashi",
+  "M&A・物件募集｜株式会社 Omotenashi": "Partnership | Omotenashi",
+  "お問い合わせ｜株式会社 Omotenashi": "Contact | Omotenashi",
   "確認用サイト｜掲載内容は確認中です。鮨 玄の画像は生成イメージです。": "Preview website. Content is under review. Sushi Kuro images are AI-generated concepts.",
   "食を通じて、人と人をつなぐ。": "Bringing people together through food.",
   "鮪の握り": "Tuna nigiri sushi",
+  "ウニの軍艦を器に置く職人の手元": "A chef placing sea urchin gunkan sushi on a plate",
   "一席のおもてなしを、": "Hospitality at every seat,",
   "事業の中心に。": "at the heart of our business.",
   "鮨をはじめとする飲食の場で、食と向き合い、人を迎える。一つひとつの店の個性を大切に、おもてなしのかたちを考えます。": "Through sushi and dining, we bring care to the food we serve and the people we welcome. We explore hospitality through the individual character of each restaurant.",
@@ -91,7 +102,7 @@ const englishCopy = {
   "任意": "Optional",
   "入力内容はこの画面内での確認にのみ使用し、外部への送信・保存は行いません。": "Your entries are used only for review on this screen and will not be sent or saved externally.",
 
-  "採用情報｜株式会社Omotenashi": "Careers | Omotenashi",
+  "採用情報｜株式会社 Omotenashi": "Careers | Omotenashi",
   "鮨 玄・鮨 うら山・鮨 赫の採用情報。店舗の雰囲気、勤務地、募集職種をご案内します。": "Careers at Sushi Kuro, Sushi Urayama and Sushi Aka. Explore our restaurants, locations and open positions.",
   "一貫の鮨を握る職人の手元": "A sushi chef’s hands shaping a piece of nigiri",
   "一貫の鮨と、一席のおもてなし。": "Every piece of sushi. Every moment of hospitality.",
@@ -130,7 +141,7 @@ const englishCopy = {
   "株式会社おもてなし｜日本の心を、世界の感動へ。": "OMOTENASHI Inc. | The heart of Japan, shared with the world.",
   "日本の食文化と職人の技、心を尽くすおもてなし。その価値を次の時代へ。株式会社おもてなしのコーポレートサイト・デザイン初稿。": "Japanese culinary culture, craftsmanship and heartfelt hospitality, carried into the next generation. A draft corporate website for OMOTENASHI Inc.",
   "本文へ移動": "Skip to content",
-  "株式会社おもてなし トップへ": "OMOTENASHI Inc. — Home",
+  "株式会社 Omotenashi トップへ": "Omotenashi Inc. — Home",
   "メインナビゲーション": "Main navigation",
   "モバイルナビゲーション": "Mobile navigation",
   "私たちの想い": "Our philosophy",
@@ -174,8 +185,8 @@ const englishCopy = {
   "鮨 赫の白木のカウンターと木組みの天井": "Sushi Aka’s pale wood counter and timber ceiling",
   "一貫の鮨を丁寧に握る職人の手元": "A sushi chef’s hands carefully shaping a piece of nigiri",
   "鮨 うら山の温かな照明と和の意匠を配した客席": "Warm lighting and traditional Japanese details at Sushi Urayama",
-  "墨色の壁と木のカウンターを組み合わせた鮨玄の内装イメージ": "An AI-generated interior concept for Sushi Kuro, with dark walls and a wooden counter",
-  "鮨 うら山のカウンターに供された鮪の握り": "Tuna nigiri served at the counter of Sushi Urayama",
+  "鮨 玄の曲線を描く木のカウンターと黒を基調とした店内": "Sushi Kuro interior with a curved wooden counter and black decor",
+  "ウニとキャビアを添えた鮪の握り": "Tuna nigiri topped with sea urchin and caviar",
   "日本の美食を、": "Bringing Japan’s culinary art",
   "もっと、遠くへ。": "to the wider world.",
   "受け継がれてきた技に、新しい感性を。": "Honored techniques, renewed by fresh ideas.",
@@ -211,13 +222,13 @@ const englishCopy = {
   "事業承継について相談する": "Discuss business succession",
   "物件情報を提供する": "Share a property opportunity",
   "募集方針・条件は仮原稿です。": "Partnership policies and conditions are provisional.",
-  "会社概要｜株式会社Omotenashi": "Company | Omotenashi",
-  "株式会社Omotenashiの会社概要。所在地、代表者、設立、資本金、事業目的をご紹介します。": "Company information for Omotenashi, including our address, representative, establishment, capital and business purposes.",
+  "会社概要｜株式会社 Omotenashi": "Company | Omotenashi",
+  "株式会社 Omotenashiの会社概要。所在地、代表者、設立、資本金、事業目的をご紹介します。": "Company information for Omotenashi, including our address, representative, establishment, capital and business purposes.",
   "パンくずリスト": "Breadcrumbs",
   "ホーム": "Home",
   "会社情報": "Company information",
   "Googleマップで開く": "Open in Google Maps",
-  "株式会社Omotenashiの所在地周辺の地図": "Map of the area around Omotenashi",
+  "株式会社 Omotenashiの所在地周辺の地図": "Map of the area around Omotenashi",
   "各種ご相談は、お問い合わせ窓口へお寄せください。": "Please contact us with your enquiries.",
   "お問い合わせへ": "Contact us",
   "トップページへ戻る": "Back to home",
@@ -370,15 +381,25 @@ menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('ari
 mobileNav.addEventListener('click',event=>{if(event.target.closest('a'))closeMenu();});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!mobileNav.hidden){closeMenu();menuButton.focus();}});
 window.matchMedia('(min-width: 961px)').addEventListener('change',event=>{if(event.matches)closeMenu();});
-function setupContact(kind){
+function setupContact(kind,store){
   const form=document.querySelector('#contact-form');const confirmation=document.querySelector('#form-confirmation');
   if(kind)form.elements.kind.value=kind;
+  if(store)form.elements.store.value=store;
+  const recruitFields=document.querySelector('#recruit-fields');
+  function updateRecruitFields(){
+    const recruiting=form.elements.kind.value==='採用・応募について';
+    recruitFields.hidden=!recruiting;
+    form.elements.store.disabled=!recruiting;
+  }
+  form.elements.kind.addEventListener('change',updateRecruitFields);
+  updateRecruitFields();
   form.hidden=false;
   form.addEventListener('submit',event=>{
     event.preventDefault();
     const values=document.querySelector('#confirmation-values');values.replaceChildren();
-    for(const [key,label] of [['kind','種類'],['name','お名前'],['company','会社名'],['email','メールアドレス'],['phone','電話番号'],['message','お問い合わせ内容']]){
-      const row=document.createElement('div');const dt=document.createElement('dt');const dd=document.createElement('dd');dt.textContent=label;dd.textContent=form.elements[key].value||'—';if(key!=='kind')dd.setAttribute('data-keep-language','');row.append(dt,dd);values.append(row);
+    for(const [key,label] of [['kind','種類'],['store','希望店舗'],['name','お名前'],['company','会社名'],['email','メールアドレス'],['phone','電話番号'],['message','お問い合わせ内容']]){
+      if(key==='store'&&form.elements.store.disabled)continue;
+      const row=document.createElement('div');const dt=document.createElement('dt');const dd=document.createElement('dd');dt.textContent=label;dd.textContent=form.elements[key].value||(key==='store'?'未定・相談したい':'—');if(!['kind','store'].includes(key))dd.setAttribute('data-keep-language','');row.append(dt,dd);values.append(row);
     }
     localize(values);
     form.hidden=true;confirmation.hidden=false;confirmation.focus();confirmation.scrollIntoView({block:'start',behavior:'instant'});
@@ -387,8 +408,10 @@ function setupContact(kind){
 }
 
 if(document.querySelector('#contact-form')){
-  const kinds={succession:'M&A・事業承継について',property:'出店物件について'};
-  setupContact(kinds[new URLSearchParams(location.search).get('kind')]);
+  const kinds={succession:'M&A・事業承継について',property:'出店物件について',recruit:'採用・応募について'};
+  const stores={kuro:'鮨 玄',urayama:'鮨 うら山 本店'};
+  const params=new URLSearchParams(location.search);
+  setupContact(kinds[params.get('kind')],stores[params.get('store')]);
 }
 
 if(new URLSearchParams(location.search).get("lang")==="en")setLanguage("en");

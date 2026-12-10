@@ -18,10 +18,14 @@ WebP原寸をsource-assetsに保存。配信用にはJPEGへ形式変換。写�
 公式ページ: https://www.sushiurayama.jp/ （表示先 https://sushiurayama.jp/）
 
 - dist/assets/urayama-interior.jpg — ブランド紹介。公式トップページのHero Image。保存元: source-assets/urayama-official_files/img-1-8830d58d.jpg
-- dist/assets/urayama-sushi.jpg — 事業ビジョン。公式サイトの投稿欄に掲載された鮪の握り。保存元: source-assets/urayama-official_files/ig-DfjZMDfy87O.jpg
+- dist/assets/urayama-sushi.jpg — 旧素材（現在は未使用）。公式サイトの投稿欄に掲載された鮪の握り。保存元: source-assets/urayama-official_files/ig-DfjZMDfy87O.jpg
   対応する公式投稿: https://www.instagram.com/p/DfjZMDfy87O/
 
 ## ユーザー提供写真
+
+- dist/assets/omotenashi-about.jpg — 2026-12-10に指定されたデスクトップの `omotenashi-about.jpg`（2100 × 1181）。事業内容ページに使用。原本をそのまま同梱し、`source-assets/omotenashi-about.jpg` にも保存。
+
+- dist/assets/footer-sushi.jpg — 2026-12-10に指定されたデスクトップの `footer-sushi.jpg`（1440 × 1440）。トップ下部の事業ビジョンに使用。原本をそのまま同梱し、`source-assets/footer-sushi.jpg` にも保存。
 
 - dist/assets/philosophy-chef.jpg — 2026-12-08に指定されたデスクトップの `1.jpg`（1440 × 1440）を使用。横長写真帯の旧素材。現在は3.jpgに差し替え済み。
 
@@ -29,6 +33,14 @@ WebP原寸をsource-assetsに保存。配信用にはJPEGへ形式変換。写�
 
 - dist/assets/philosophy-hands.jpg — ユーザー指定のデスクトップ `3.jpg`（1440 × 1440）。「私たちの想い」下の横長写真帯に使用。SVG表示領域を x=160、y=790、幅1180、高さ440に限定し、顔を表示せず鮨を握る手元を中央へ配置。パララックスを維持。
 
-## 生成画像
+- dist/assets/kuro-interior.jpg — 2026-12-10に指定されたデスクトップの `naikan-kuro.jpg`（5000 × 2813）。トップのブランド紹介と採用ページの鮨 玄に使用。配信用は長辺1800pxへ縮小。原本は `source-assets/naikan-kuro.jpg` に保存。
 
-鮨 玄の内装画像 `dist/assets/kuro-concept.jpg` は生成イメージ。画像のaltで内装イメージと記載し、出典と制作方法をこの記録と `IMAGE-PROMPTS.md` に保持。ユーザー指定により画像上とフッターのキャプションは削除。
+## 旧生成画像（現在は未使用）
+
+鮨 玄の内装画像 `dist/assets/kuro-concept.jpg` は生成イメージ。2026-12-10にユーザー提供の内観写真へ差し替え済み。制作方法は `IMAGE-PROMPTS.md` に保持。
+
+## ロゴ用英字フォント
+
+- Cormorant Garamond（Latin、可変ウェイト）を `dist/assets/cormorant-garamond-latin.woff2` に同梱。ロゴはウェイト500・字間0.02em。
+- 取得元: https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap
+- SIL Open Font License 1.1: `dist/assets/cormorant-garamond-OFL.txt` に同梱。
