@@ -2,6 +2,7 @@
 from pathlib import Path
 import base64
 import mimetypes
+import re
 import zipfile
 
 root = Path(__file__).resolve().parent
@@ -11,8 +12,8 @@ public.mkdir(exist_ok=True)
 
 def inline_page(filename):
     html = (dist / filename).read_text()
-    html = html.replace('<link rel="stylesheet" href="styles.css">', '<style>\n' + (dist / 'styles.css').read_text() + '\n</style>')
-    html = html.replace('<script src="site.js" defer></script>', '')
+    html = re.sub(r'<link rel="stylesheet" href="styles\.css(?:\?[^"\s]*)?">', lambda _: '<style>\n' + (dist / 'styles.css').read_text() + '\n</style>', html)
+    html = re.sub(r'<script src="site\.js(?:\?[^"\s]*)?" defer></script>', '', html)
     html = html.replace('</body>', '<script>\n' + (dist / 'site.js').read_text() + '\n</script></body>')
     for f in (dist / 'assets').iterdir():
         if not f.is_file():
@@ -36,6 +37,6 @@ with zipfile.ZipFile(root / 'omotenashi-website.zip', 'w', zipfile.ZIP_DEFLATED)
         for f in (root / folder).rglob('*'):
             if f.is_file():
                 archive.write(f, f.relative_to(root))
-    for name in ['README.md', 'ASSET-SOURCES.md', 'IMAGE-PROMPTS.md', 'package.json', '.gitignore', 'preview.html', 'preview-company.html', 'preview-recruit.html', 'preview-business.html', 'preview-partnership.html', 'preview-contact.html', 'package_preview.py']:
+    for name in ['README.md', 'ASSET-SOURCES.md', 'IMAGE-PROMPTS.md', 'package.json', '.gitignore', 'preview.html', 'preview-company.html', 'preview-recruit.html', 'preview-business.html', 'preview-partnership.html', 'preview-contact.html', 'package_preview.py', 'optimize_images.py']:
         archive.write(root / name, name)
 print('Updated offline preview and archive.')

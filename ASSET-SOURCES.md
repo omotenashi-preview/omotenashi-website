@@ -44,3 +44,10 @@ WebP原寸をsource-assetsに保存。配信用にはJPEGへ形式変換。写�
 - Cormorant Garamond（Latin、可変ウェイト）を `dist/assets/cormorant-garamond-latin.woff2` に同梱。ロゴはウェイト500・字間0.02em。
 - 取得元: https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap
 - SIL Open Font License 1.1: `dist/assets/cormorant-garamond-OFL.txt` に同梱。
+
+## 2026-12-10 配信用画像の最適化
+
+- 掲載写真8点をWebP（品質84）に変換。通常の写真は480〜2100pxの複数幅を用意し、HTMLのsrcset・sizesで選択。
+- SVG内の手元写真2点は、既存の表示範囲を保つため1440pxのままWebP化。
+- 上記のJPEG出典記録は制作履歴。現行配信ファイルは同名の `.webp` とサイズ別バリエーション。旧JPEGと未使用写真3点は配信対象から除外。
+- 変換前のJPEGは `source-assets/optimization-originals/` に保存。`python3 optimize_images.py` で再生成（PillowのWebP対応が必要）。
