@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f5f1e9">
+  <title>お問い合わせ｜株式会社Omotenashi</title>
+  <meta name="description" content="株式会社Omotenashiのお問い合わせ窓口。事業承継・M&amp;A、出店物件、その他のご相談と、採用情報への窓口をご案内します。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="株式会社Omotenashi">
+  <meta property="og:title" content="お問い合わせ｜株式会社Omotenashi">
+  <meta property="og:description" content="株式会社Omotenashiのお問い合わせ窓口。事業承継・M&amp;A、出店物件、その他のご相談と、採用情報への窓口をご案内します。">
+  <meta property="og:locale" content="ja_JP">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body class="contact-page">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="header">
+    <a class="wordmark" href="index.html" aria-label="株式会社おもてなし トップへ"><span lang="ja" data-keep-language><small>株式会社</small> おもてなし</span><span class="wordmark-en" lang="en">OMOTENASHI Inc.</span></a>
+    <nav class="desktop-nav" aria-label="メインナビゲーション">
+      <a href="index.html#philosophy">私たちの想い</a><a href="index.html#brands">ブランド</a><a href="business.html">事業内容</a><a href="recruit.html">採用情報</a><a href="partnership.html">M&amp;A・物件募集</a><a href="company.html">会社概要</a>
+    </nav>
+    <div class="site-language" role="group" aria-label="表示言語 / Language" hidden><button type="button" data-language="ja" aria-pressed="true" aria-label="日本語" lang="ja">JP</button><span aria-hidden="true">/</span><button type="button" data-language="en" aria-pressed="false" aria-label="English" lang="en">EN</button></div>
+    <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+  </header>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="モバイルナビゲーション" hidden>
+    <a href="index.html#philosophy">私たちの想い</a><a href="index.html#brands">ブランド</a><a href="business.html">事業内容</a><a href="recruit.html">採用情報</a><a href="partnership.html">M&amp;A・物件募集</a><a href="company.html">会社概要</a><a href="contact.html" aria-current="page">お問い合わせ</a>
+  </nav>
+  <main id="main" class="editorial-main">
+    <nav class="breadcrumbs" aria-label="パンくずリスト"><a href="index.html">ホーム</a><span aria-hidden="true">/</span><span aria-current="page">お問い合わせ</span></nav>
+    <div class="page-heading"><p class="section-label" lang="en">Contact</p><h1>お問い合わせ</h1><p class="page-lead">事業や物件に関するご相談、その他のお問い合わせはこちらへ。</p></div>
+    <div class="contact-layout"><aside class="contact-aside"><section><h2>採用をご希望の方へ</h2><p>各店舗の募集情報と応募先は、採用ページでご案内しています。</p><a class="text-button" href="recruit.html">採用情報を見る<span aria-hidden="true"> →</span></a></section><section><h2>お電話でのお問い合わせ</h2><p lang="ja" data-keep-language>株式会社Omotenashi</p><a class="contact-telephone" href="tel:0364578325">03-6457-8325</a></section></aside>
+    <section class="contact-panel" aria-labelledby="contact-form-title"><h2 id="contact-form-title">お問い合わせフォーム</h2><p class="form-notice" id="form-notice">フォームでの受付は準備中です。現在は入力内容の確認のみご利用いただけます。送信はされません。</p>
+    <noscript><p>フォームの内容確認にはJavaScriptが必要です。お電話でお問い合わせください。</p></noscript>
+    <form id="contact-form" aria-describedby="form-notice" hidden>
+      <label for="contact-kind">お問い合わせの種類<span>必須</span></label><select id="contact-kind" name="kind" required><option value="">選択してください</option><option value="M&A・事業承継について">M&amp;A・事業承継について</option><option value="出店物件について">出店物件について</option><option value="その他のお問い合わせ">その他のお問い合わせ</option></select>
+      <label for="contact-name">お名前<span>必須</span></label><input id="contact-name" name="name" autocomplete="name" required maxlength="100">
+      <label for="contact-company">会社名<span class="optional-label">任意</span></label><input id="contact-company" name="company" autocomplete="organization" maxlength="150">
+      <label for="contact-email">メールアドレス<span>必須</span></label><input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254">
+      <label for="contact-phone">電話番号<span class="optional-label">任意</span></label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+      <label for="contact-message">お問い合わせ内容<span>必須</span></label><textarea id="contact-message" name="message" rows="7" required minlength="10" maxlength="4000" aria-describedby="message-help"></textarea><small id="message-help">10文字以上、4,000文字以内でご入力ください。</small>
+      <p class="contact-data-note">入力内容はこの画面内での確認にのみ使用し、外部への送信・保存は行いません。</p><button class="solid-button" type="submit">入力内容を確認する</button>
+    </form>
+    <div id="form-confirmation" hidden tabindex="-1"><h3>入力内容の確認</h3><dl class="detail-list" id="confirmation-values"></dl><p class="form-notice" role="status">確認用フォームのため、送信はされていません。</p><button class="outline-button" id="edit-form" type="button">入力内容を修正する</button></div>
+    </section></div>
+    <a class="company-home-link" href="index.html">トップページへ戻る</a>
+  </main>
+  <footer class="footer section-width"><a class="wordmark footer-wordmark" href="index.html"><span lang="ja" data-keep-language><small>株式会社</small> おもてなし</span><span class="wordmark-en" lang="en">OMOTENASHI Inc.</span></a><div class="footer-right"><a href="company.html">会社概要</a><a href="contact.html">お問い合わせ</a><small lang="en">© OMOTENASHI Inc.</small></div></footer>
+</body>
+</html>

@@ -2,6 +2,7 @@
 // Keep the opening, then gently zoom out to the original framing once.
 const hero = document.querySelector('.hero');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+if(hero){
 let heroVisible = true;
 function syncHeroMotion(){
   const running = heroVisible && !document.hidden && !reducedMotion.matches;
@@ -27,8 +28,105 @@ document.addEventListener('visibilitychange',syncHeroMotion);
 reducedMotion.addEventListener('change',syncHeroMotion);
 syncHeroMotion();
 
+}
+
 // Japanese copy is the source of truth; text nodes preserve markup and reveal markers.
 const englishCopy = {
+  "株式会社Omotenashiのお問い合わせ窓口。事業承継・M&A、出店物件、その他のご相談と、採用情報への窓口をご案内します。": "Contact Omotenashi about business succession, acquisitions, property opportunities and other enquiries, or visit our careers page.",
+  "飲食店の事業承継・M&A、出店物件についてのご相談をご案内します。株式会社Omotenashiへのお問い合わせはこちらから。": "Enquiries about restaurant succession, acquisitions and properties for new locations. Contact Omotenashi to discuss your plans.",
+  "株式会社Omotenashiの事業内容。飲食店の経営、飲食関連サービス・コンサルティング、不動産の賃貸・管理に関する事業領域をご紹介します。": "Explore Omotenashi’s business areas: restaurant operations, restaurant services and consulting, and property leasing and management.",
+  "株式会社Omotenashiのコーポレートサイト。鮨 赫・鮨 うら山・鮨 玄のブランド紹介、事業内容、採用情報、会社概要をご案内します。": "The corporate website of Omotenashi. Explore Sushi Aka, Sushi Urayama and Sushi Kuro, our business, careers and company information.",
+  "株式会社Omotenashi｜日本の心を、世界の感動へ。": "Omotenashi | The heart of Japan, shared with the world.",
+  "事業内容｜株式会社Omotenashi": "Our business | Omotenashi",
+  "M&A・物件募集｜株式会社Omotenashi": "Partnership | Omotenashi",
+  "お問い合わせ｜株式会社Omotenashi": "Contact | Omotenashi",
+  "確認用サイト｜掲載内容は確認中です。鮨 玄の画像は生成イメージです。": "Preview website. Content is under review. Sushi Kuro images are AI-generated concepts.",
+  "食を通じて、人と人をつなぐ。": "Bringing people together through food.",
+  "鮪の握り": "Tuna nigiri sushi",
+  "一席のおもてなしを、": "Hospitality at every seat,",
+  "事業の中心に。": "at the heart of our business.",
+  "鮨をはじめとする飲食の場で、食と向き合い、人を迎える。一つひとつの店の個性を大切に、おもてなしのかたちを考えます。": "Through sushi and dining, we bring care to the food we serve and the people we welcome. We explore hospitality through the individual character of each restaurant.",
+  "私たちのブランドを見る": "Explore our brands",
+  "事業領域": "Business areas",
+  "会社の事業目的に基づく、主な領域をご紹介します。": "Our main areas, as defined in the company’s business purposes.",
+  "食とサービスを通じて、お客様をお迎えする店づくり。": "Creating places to welcome guests through food and service.",
+  "飲食関連サービス・コンサルティング": "Restaurant services and consulting",
+  "飲食店に関するサービス業務とコンサルティング業務。": "Services and consulting related to restaurant businesses.",
+  "不動産の賃貸・管理": "Property leasing and management",
+  "不動産の賃貸及び管理業務。": "Property leasing and management activities.",
+  "会社概要・事業目的を見る": "View company details and business purposes",
+  "関連情報": "Related information",
+  "ともに働く仲間へ": "Join our team",
+  "店舗の紹介と募集情報をご覧いただけます。": "Explore our restaurants and current job openings.",
+  "採用情報へ →": "Explore careers →",
+  "事業・物件のご相談": "Business and property enquiries",
+  "事業承継・M&A、出店物件について。": "Business succession, acquisitions and restaurant properties.",
+  "M&A・物件募集へ →": "Explore partnerships →",
+  "お店のこれからを、ともに考える。": "Considering the next chapter, together.",
+  "飲食店の事業承継・M&A、出店物件に関するご相談をご案内します。": "Information on enquiries about restaurant succession, acquisitions and properties for new locations.",
+  "相談内容": "Enquiry topics",
+  "出店物件": "Restaurant properties",
+  "お店の味や文化、積み重ねてきた想い。": "The flavours, culture and care built into a restaurant.",
+  "その先のあり方について、お話をお聞かせください。": "Tell us about the future you have in mind.",
+  "ご相談時にお知らせいただきたいこと": "Details to include in your enquiry",
+  "店舗・事業の概要": "An overview of the restaurant or business",
+  "所在地・業態": "Location and type of business",
+  "ご相談の背景やご希望": "Background and your wishes",
+  "お知らせいただける範囲でご記入ください。": "Please share only the information you are comfortable providing.",
+  "飲食店の出店に関する物件情報をお持ちの方は、概要をお聞かせください。": "If you have information about a potential restaurant property, please tell us about it.",
+  "ご紹介時にお知らせいただきたいこと": "Details to include about the property",
+  "所在地・最寄り駅": "Location and nearest station",
+  "面積・階数・現在の状態": "Floor area, floor level and current condition",
+  "賃貸条件・引き渡し時期": "Lease terms and availability",
+  "分かる範囲の情報でご相談いただけます。": "Please provide the details currently available to you.",
+  "物件情報について相談する": "Enquire about a property",
+  "事業や物件に関するご相談、その他のお問い合わせはこちらへ。": "For business, property and other enquiries, please contact us here.",
+  "採用をご希望の方へ": "Interested in joining us?",
+  "各店舗の募集情報と応募先は、採用ページでご案内しています。": "Visit our careers page for vacancies and application links for each restaurant.",
+  "採用情報を見る": "View careers",
+  "お電話でのお問い合わせ": "Contact us by phone",
+  "お問い合わせフォーム": "Enquiry form",
+  "フォームでの受付は準備中です。現在は入力内容の確認のみご利用いただけます。送信はされません。": "The enquiry form is not yet accepting submissions. You can review your entries, but nothing will be sent.",
+  "フォームの内容確認にはJavaScriptが必要です。お電話でお問い合わせください。": "JavaScript is required to review the form. Please contact us by phone.",
+  "任意": "Optional",
+  "入力内容はこの画面内での確認にのみ使用し、外部への送信・保存は行いません。": "Your entries are used only for review on this screen and will not be sent or saved externally.",
+
+  "採用情報｜株式会社Omotenashi": "Careers | Omotenashi",
+  "鮨 玄・鮨 うら山・鮨 赫の採用情報。店舗の雰囲気、勤務地、募集職種をご案内します。": "Careers at Sushi Kuro, Sushi Urayama and Sushi Aka. Explore our restaurants, locations and open positions.",
+  "一貫の鮨を握る職人の手元": "A sushi chef’s hands shaping a piece of nigiri",
+  "一貫の鮨と、一席のおもてなし。": "Every piece of sushi. Every moment of hospitality.",
+  "その時間をつくるのは、一人ひとりの仕事です。": "Each experience is shaped by the people behind it.",
+  "調理、接客、店づくり。": "Cooking, service and building a restaurant together.",
+  "あなたに合う働き方を、各店舗の募集情報から見つけてください。": "Explore our openings to find a role that suits you.",
+  "募集中の店舗を見る": "Explore open positions",
+  "募集中の店舗": "Restaurants hiring",
+  "お店の雰囲気と仕事内容をご覧いただき、気になる店舗の募集要項へお進みください。": "Get to know each restaurant and its roles, then follow the link for full details and applications.",
+  "東京・新宿": "Shinjuku, Tokyo",
+  "名古屋・栄": "Sakae, Nagoya",
+  "募集中": "Now hiring",
+  "新宿三丁目エリアで開業準備を進める、小さな鮨店。調理からお客様をお迎えするサービスまで、新しい店づくりをともに担う仲間を募集しています。": "A small sushi restaurant preparing to open in Shinjuku-sanchome. We are looking for people to help shape the new restaurant, from the kitchen to welcoming our guests.",
+  "名古屋・栄で、北陸を中心に仕入れる季節の魚と鮨を届ける店。調理や接客を通して、一席ごとのおもてなしを支える仕事です。": "A sushi restaurant in Sakae, Nagoya, serving seasonal fish sourced mainly from Hokuriku. Our kitchen and service teams bring care to every guest experience.",
+  "鮨 うら山 本店": "Sushi Urayama — Main Restaurant",
+  "勤務地": "Location",
+  "東京都新宿区新宿／新宿三丁目エリア": "Shinjuku-sanchome area, Shinjuku-ku, Tokyo",
+  "愛知県名古屋市中区栄／栄・矢場町エリア": "Sakae / Yabacho area, Naka-ku, Nagoya, Aichi",
+  "主な募集職種": "Key openings",
+  "正社員": "Full-time",
+  "アルバイト": "Part-time",
+  "料理長候補／店長候補・マネージャー／調理・キッチン／調理補助・見習い／サービス・ホール": "Head chef candidates / Restaurant managers / Kitchen staff / Kitchen assistants and trainees / Service staff",
+  "調理・キッチン／調理補助・見習い／サービス・ホール／洗い場": "Kitchen staff / Kitchen assistants and trainees / Service staff / Dishwashers",
+  "料理長候補／調理・キッチン／サービス・ホール": "Head chef candidates / Kitchen staff / Service staff",
+  "調理・キッチン": "Kitchen staff",
+  "募集要項・応募はこちら": "View details & apply",
+  "鮨 玄の募集要項・応募はこちら（新しいタブ）": "View Sushi Kuro openings and apply (opens in a new tab)",
+  "鮨 うら山 本店の募集要項・応募はこちら（新しいタブ）": "View Sushi Urayama openings and apply (opens in a new tab)",
+  "求人飲食店ドットコムへ移動します。": "Opens Job Inshokuten.com (in Japanese).",
+  "募集情報確認日：2026年12月8日。最新の募集状況・給与・勤務条件は、各求人ページでご確認ください。": "Openings checked on December 8, 2026. Please refer to each job listing for current vacancies, pay and employment terms.",
+  "その他の店舗": "Other restaurants",
+  "現在、募集は行っておりません。": "There are currently no open positions.",
+  "私たちの会社について": "About our company",
+  "会社概要を見る": "View company information",
+
   "株式会社おもてなし｜日本の心を、世界の感動へ。": "OMOTENASHI Inc. | The heart of Japan, shared with the world.",
   "日本の食文化と職人の技、心を尽くすおもてなし。その価値を次の時代へ。株式会社おもてなしのコーポレートサイト・デザイン初稿。": "Japanese culinary culture, craftsmanship and heartfelt hospitality, carried into the next generation. A draft corporate website for OMOTENASHI Inc.",
   "本文へ移動": "Skip to content",
@@ -74,7 +172,7 @@ const englishCopy = {
   "開業準備中": "Opening in preparation",
   "鮨 赫の職人が鮪の握りに煮切りを引く手元": "A Sushi Aka chef brushing nikiri sauce onto tuna nigiri",
   "鮨 赫の白木のカウンターと木組みの天井": "Sushi Aka’s pale wood counter and timber ceiling",
-  "白木のカウンターに立ち、仕込みに向き合う鮨職人": "A sushi chef preparing ingredients behind a pale wood counter",
+  "一貫の鮨を丁寧に握る職人の手元": "A sushi chef’s hands carefully shaping a piece of nigiri",
   "鮨 うら山の温かな照明と和の意匠を配した客席": "Warm lighting and traditional Japanese details at Sushi Urayama",
   "墨色の壁と木のカウンターを組み合わせた鮨玄の内装イメージ": "An AI-generated interior concept for Sushi Kuro, with dark walls and a wooden counter",
   "鮨 うら山のカウンターに供された鮪の握り": "Tuna nigiri served at the counter of Sushi Urayama",
@@ -87,7 +185,7 @@ const englishCopy = {
   "人と地域の未来をつなぐ企業を目指します。": "and help shape the future of people and communities.",
   "私たちの事業について": "Explore our business",
   "採用・パートナー募集・お問い合わせ": "Careers, partnerships and contact",
-  "デザイン初稿｜会社情報・紹介文は仮原稿です。写真は各公式サイト掲載素材・提供素材を使用。鮨 玄のみ生成イメージです。": "Design draft. Company details and descriptions are provisional. Photographs include official website images and user-provided materials. Sushi Kuro images are AI-generated concepts.",
+  "デザイン初稿｜会社概要は提供情報を掲載。紹介文は仮原稿です。写真は各公式サイト掲載素材・提供素材を使用。鮨 玄のみ生成イメージです。": "Design draft. Company details are based on supplied information. Descriptions are provisional. Photographs include official website images and user-provided materials. Sushi Kuro images are AI-generated concepts.",
   "一席の感動から、": "From a memorable meal,",
   "食文化の未来を育てる。": "a future for culinary culture.",
   "飲食ブランドの運営": "Restaurant brand operations",
@@ -113,14 +211,33 @@ const englishCopy = {
   "事業承継について相談する": "Discuss business succession",
   "物件情報を提供する": "Share a property opportunity",
   "募集方針・条件は仮原稿です。": "Partnership policies and conditions are provisional.",
-  "以下はデザイン確認用のダミー情報です。": "The following information is placeholder content for design review.",
+  "会社概要｜株式会社Omotenashi": "Company | Omotenashi",
+  "株式会社Omotenashiの会社概要。所在地、代表者、設立、資本金、事業目的をご紹介します。": "Company information for Omotenashi, including our address, representative, establishment, capital and business purposes.",
+  "パンくずリスト": "Breadcrumbs",
+  "ホーム": "Home",
+  "会社情報": "Company information",
+  "Googleマップで開く": "Open in Google Maps",
+  "株式会社Omotenashiの所在地周辺の地図": "Map of the area around Omotenashi",
+  "各種ご相談は、お問い合わせ窓口へお寄せください。": "Please contact us with your enquiries.",
+  "お問い合わせへ": "Contact us",
+  "トップページへ戻る": "Back to home",
   "会社名": "Company name",
-  "株式会社おもてなし": "OMOTENASHI Inc.",
-  "代表者": "Representative",
-  "正式情報を掲載予定": "Official details to be confirmed",
+  "代表取締役": "Representative Director",
   "所在地": "Address",
-  "設立・資本金": "Established / Capital",
-  "飲食店の企画・運営ほか（仮）": "Restaurant planning and operations, among other activities (provisional)",
+  "〒160-0022": "160-0022, Japan",
+  "東京都新宿区新宿5丁目11−23": "5-11-23 Shinjuku, Shinjuku-ku, Tokyo",
+  "KT新宿三番街 2階": "KT Shinjuku Sanbangai, 2F",
+  "電話番号": "Telephone",
+  "設立": "Established",
+  "2024年6月18日（令和6年）": "June 18, 2024",
+  "資本金": "Capital",
+  "100万円": "JPY 1,000,000",
+  "事業目的": "Business purposes",
+  "飲食店の経営": "Operation of restaurants",
+  "飲食店に関するサービス業務": "Services related to restaurants",
+  "飲食に関するコンサルティング業務": "Food and beverage consulting services",
+  "不動産の賃貸及び管理業務": "Real estate leasing and management",
+  "前各号に附帯又は関連する一切の事業": "All businesses incidental or related to the foregoing activities",
   "採用、事業承継、出店物件などのご相談は、こちらからお寄せください。": "Use this form for enquiries about careers, business succession, property opportunities and other matters.",
   "現在はデザイン確認用です。入力内容の確認までお試しいただけます。外部への送信・保存は行いません。": "This is a design preview. You can review your entries, but nothing will be sent or saved externally.",
   "お問い合わせの種類": "Enquiry type",
@@ -154,9 +271,9 @@ function localize(root){
     const key=source.trim();
     if(Object.hasOwn(englishCopy,key))node.nodeValue=currentLanguage==='en' ? source.replace(key,englishCopy[key]) : source;
   }
-  for(const element of root.querySelectorAll('[alt], [aria-label]')){
+  for(const element of root.querySelectorAll('[alt], [aria-label], iframe[title]')){
     if(!originalAttributes.has(element)){
-      originalAttributes.set(element,Object.fromEntries(['alt','aria-label'].filter(attr=>element.hasAttribute(attr)).map(attr=>[attr,element.getAttribute(attr)])));
+      originalAttributes.set(element,Object.fromEntries(['alt','aria-label','title'].filter(attr=>element.hasAttribute(attr)).map(attr=>[attr,element.getAttribute(attr)])));
     }
     for(const [attr,source] of Object.entries(originalAttributes.get(element)))element.setAttribute(attr,translate(source));
   }
@@ -169,10 +286,20 @@ function setLanguage(language){
   if(!['ja','en'].includes(language))return;
   currentLanguage=language;
   document.documentElement.lang=language;
-  hero.lang=language;
+  if(hero)hero.lang=language;
   localize(document.body);
   document.title=translate(originalTitle);
   description.content=translate(originalDescription);
+  document.querySelector('[property="og:title"]').content=document.title;
+  document.querySelector('[property="og:description"]').content=description.content;
+  document.querySelector('[property="og:locale"]').content=language==='en'?'en_US':'ja_JP';
+  for(const link of document.querySelectorAll('a[href]')){
+    const href=link.getAttribute('href');
+    if(!/^(index|company|recruit|business|partnership|contact|preview|preview-company|preview-recruit|preview-business|preview-partnership|preview-contact)\.html(?:[?#]|$)/.test(href))continue;
+    const url=new URL(href,location.href);
+    if(language==='en')url.searchParams.set('lang','en');else url.searchParams.delete('lang');
+    link.setAttribute('href',url.pathname.split('/').pop()+url.search+url.hash);
+  }
   for(const option of languageSelector.querySelectorAll('button'))option.setAttribute('aria-pressed',String(option.dataset.language===language));
   const menu=document.querySelector('.menu-toggle');
   menu.setAttribute('aria-label',translate(menu.getAttribute('aria-expanded')==='true'?'メニューを閉じる':'メニューを開く'));
@@ -238,43 +365,30 @@ if('IntersectionObserver' in window && !reducedMotion.matches){
 
 const menuButton = document.querySelector('.menu-toggle');
 const mobileNav = document.querySelector('#mobile-nav');
-const dialog = document.querySelector('#info-dialog');
-const content = document.querySelector('#dialog-content');
-const titles = {business:['Our business','事業内容'],recruit:['Recruit','採用情報'],partnership:['Partnership','M&A・物件募集'],company:['Company','会社概要'],contact:['Contact','お問い合わせ']};
-let dialogTrigger = null;
-let previousOverflow = '';
 function closeMenu(){mobileNav.hidden=true;menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label',translate('メニューを開く'));}
 menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')==='true';mobileNav.hidden=open;menuButton.setAttribute('aria-expanded',String(!open));menuButton.setAttribute('aria-label',translate(open?'メニューを開く':'メニューを閉じる'));});
 mobileNav.addEventListener('click',event=>{if(event.target.closest('a'))closeMenu();});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!mobileNav.hidden){closeMenu();menuButton.focus();}});
 window.matchMedia('(min-width: 961px)').addEventListener('change',event=>{if(event.matches)closeMenu();});
-function openDialog(name,kind){
-  if(!titles[name])return;
-  if(!dialog.open){dialogTrigger=document.activeElement;previousOverflow=document.body.style.overflow;}
-  closeMenu();
-  document.querySelector('#dialog-eyebrow').textContent=titles[name][0];
-  document.querySelector('#dialog-title').textContent=translate(titles[name][1]);
-  content.replaceChildren(document.querySelector('#tpl-'+name).content.cloneNode(true));
-  localize(content);
-  if(!dialog.open)dialog.showModal();
-  document.body.style.overflow='hidden';dialog.scrollTop=0;
-  document.querySelector('.dialog-close').focus();
-  if(name==='contact')setupContact(kind);
-}
-document.addEventListener('click',event=>{const trigger=event.target.closest('[data-dialog]');if(trigger)openDialog(trigger.dataset.dialog);const contact=event.target.closest('[data-contact-kind]');if(contact)openDialog('contact',contact.dataset.contactKind);});
-document.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();});
-dialog.addEventListener('close',()=>{document.body.style.overflow=previousOverflow;if(dialogTrigger&&dialogTrigger.isConnected){if(dialogTrigger.closest('#mobile-nav')&&mobileNav.hidden)menuButton.focus();else dialogTrigger.focus();}});
 function setupContact(kind){
   const form=document.querySelector('#contact-form');const confirmation=document.querySelector('#form-confirmation');
   if(kind)form.elements.kind.value=kind;
+  form.hidden=false;
   form.addEventListener('submit',event=>{
     event.preventDefault();
     const values=document.querySelector('#confirmation-values');values.replaceChildren();
-    for(const [key,label] of [['kind','種類'],['name','お名前'],['email','メールアドレス'],['message','お問い合わせ内容']]){
-      const row=document.createElement('div');const dt=document.createElement('dt');const dd=document.createElement('dd');dt.textContent=translate(label);dd.textContent=key==='kind'?form.elements.kind.selectedOptions[0].textContent:form.elements[key].value;row.append(dt,dd);values.append(row);
+    for(const [key,label] of [['kind','種類'],['name','お名前'],['company','会社名'],['email','メールアドレス'],['phone','電話番号'],['message','お問い合わせ内容']]){
+      const row=document.createElement('div');const dt=document.createElement('dt');const dd=document.createElement('dd');dt.textContent=label;dd.textContent=form.elements[key].value||'—';if(key!=='kind')dd.setAttribute('data-keep-language','');row.append(dt,dd);values.append(row);
     }
+    localize(values);
     form.hidden=true;confirmation.hidden=false;confirmation.focus();confirmation.scrollIntoView({block:'start',behavior:'instant'});
   });
   document.querySelector('#edit-form').addEventListener('click',()=>{confirmation.hidden=true;form.hidden=false;form.elements.kind.focus();});
 }
+
+if(document.querySelector('#contact-form')){
+  const kinds={succession:'M&A・事業承継について',property:'出店物件について'};
+  setupContact(kinds[new URLSearchParams(location.search).get('kind')]);
+}
+
+if(new URLSearchParams(location.search).get("lang")==="en")setLanguage("en");

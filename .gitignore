@@ -10,3 +10,14 @@ node_modules/
 preview.html
 github-public/index.html
 source-assets/
+preview-company.html
+github-public/company.html
+preview-recruit.html
+github-public/recruit.html
+
+preview-business.html
+preview-partnership.html
+preview-contact.html
+github-public/business.html
+github-public/partnership.html
+github-public/contact.html
