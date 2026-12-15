@@ -18,6 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Build bilingual pages and SEO metadata
+        run: python3 build_site.py --base-url "" --no-index
+      - name: Check bilingual build
+        run: python3 -m unittest discover -s tests
       - name: Check JavaScript syntax
         run: node --check dist/site.js
       - uses: actions/configure-pages@v5

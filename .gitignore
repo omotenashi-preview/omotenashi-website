@@ -21,3 +21,8 @@ preview-contact.html
 github-public/business.html
 github-public/partnership.html
 github-public/contact.html
+
+github-public/en/
+en/preview*.html
+__pycache__/
+.releases/

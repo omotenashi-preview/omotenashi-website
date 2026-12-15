@@ -5,6 +5,10 @@
   "description": "株式会社おもてなし コーポレートサイト初稿",
   "scripts": {
     "dev": "python3 -m http.server 4173 --bind 127.0.0.1 --directory dist",
-    "check": "node --check dist/site.js"
+    "check": "node --check dist/site.js",
+    "build": "python3 build_site.py",
+    "preview:package": "python3 build_site.py && python3 package_preview.py",
+    "release:package": "python3 package_server.py",
+    "test": "python3 -m unittest discover -s tests"
   }
 }

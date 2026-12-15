@@ -70,9 +70,9 @@ dialog{border:1px solid var(--line);background:var(--paper);color:var(--ink);wid
 
 /* Language controls and English typography. Photo animation stays independent. */
 .site-language{display:flex;align-items:center;flex-shrink:0;font:12px Georgia,serif;letter-spacing:.08em}
-.site-language button{min-width:44px;min-height:44px;padding:10px 8px;color:var(--muted)}
-.site-language button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
-.site-language button:hover{color:var(--red)}
+.site-language a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:10px 8px;color:var(--muted)}
+.site-language a[aria-current="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+.site-language a:hover{color:var(--red)}
 .site-language>span{color:var(--muted)}
 .header{gap:24px}
 .hero[lang="en"] .hero-copy{padding-inline:24px}
@@ -270,6 +270,10 @@ html[lang="en"] .page-heading h1{letter-spacing:0}
 }
 
 #recruit-fields:not([hidden]){display:flex;flex-direction:column}
+.contact-checkbox{display:flex;align-items:flex-start;gap:12px;min-height:44px;cursor:pointer;line-height:1.8}
+.contact-checkbox input[type="checkbox"]{appearance:auto;flex:0 0 20px;width:20px;height:20px;min-height:20px;margin:3px 0 0;padding:0;accent-color:var(--ink)}
+.contact-checkbox .contact-checkbox-text{font-size:14px;color:var(--ink);margin:0}
+.contact-checkbox .optional-label{display:inline-block;margin-left:8px}
 
 /* Latin wordmark: quiet serif proportions and restrained tracking. */
 .wordmark .wordmark-name{font-family:"Cormorant Garamond","Baskerville","Times New Roman",serif;font-size:1.12em;font-weight:500;letter-spacing:.02em;font-kerning:normal;font-variant-ligatures:common-ligatures}

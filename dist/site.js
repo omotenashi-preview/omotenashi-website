@@ -31,6 +31,7 @@ syncHeroMotion();
 }
 
 // Japanese copy is the source of truth; text nodes preserve markup and reveal markers.
+/* english-copy:start */
 const englishCopy = {
   "採用へのご応募、事業や物件に関するご相談、その他のお問い合わせはこちらへ。": "For job applications, business, property and other enquiries, please use this form.",
   "お問い合わせの種類で「採用・応募について」を選び、希望店舗・職種やご質問をご記入ください。": "Select Careers & applications, then tell us your preferred restaurant, role or questions.",
@@ -41,7 +42,6 @@ const englishCopy = {
   "採用・応募について": "Careers & applications",
   "希望店舗": "Preferred restaurant",
   "未定・相談したい": "Undecided / I would like to discuss",
-
   "株式会社 Omotenashiのお問い合わせ窓口。事業承継・M&A、出店物件、その他のご相談と、採用情報への窓口をご案内します。": "Contact Omotenashi about business succession, acquisitions, property opportunities and other enquiries, or visit our careers page.",
   "飲食店の事業承継・M&A、出店物件についてのご相談をご案内します。株式会社 Omotenashiへのお問い合わせはこちらから。": "Enquiries about restaurant succession, acquisitions and properties for new locations. Contact Omotenashi to discuss your plans.",
   "株式会社 Omotenashiの事業内容。飲食店の経営、飲食関連サービス・コンサルティング、不動産の賃貸・管理に関する事業領域をご紹介します。": "Explore Omotenashi’s business areas: restaurant operations, restaurant services and consulting, and property leasing and management.",
@@ -101,7 +101,6 @@ const englishCopy = {
   "フォームの内容確認にはJavaScriptが必要です。お電話でお問い合わせください。": "JavaScript is required to review the form. Please contact us by phone.",
   "任意": "Optional",
   "入力内容はこの画面内での確認にのみ使用し、外部への送信・保存は行いません。": "Your entries are used only for review on this screen and will not be sent or saved externally.",
-
   "採用情報｜株式会社 Omotenashi": "Careers | Omotenashi",
   "鮨 玄・鮨 うら山・鮨 赫の採用情報。店舗の雰囲気、勤務地、募集職種をご案内します。": "Careers at Sushi Kuro, Sushi Urayama and Sushi Aka. Explore our restaurants, locations and open positions.",
   "一貫の鮨を握る職人の手元": "A sushi chef’s hands shaping a piece of nigiri",
@@ -137,7 +136,6 @@ const englishCopy = {
   "現在、募集は行っておりません。": "There are currently no open positions.",
   "私たちの会社について": "About our company",
   "会社概要を見る": "View company information",
-
   "株式会社おもてなし｜日本の心を、世界の感動へ。": "OMOTENASHI Inc. | The heart of Japan, shared with the world.",
   "日本の食文化と職人の技、心を尽くすおもてなし。その価値を次の時代へ。株式会社おもてなしのコーポレートサイト・デザイン初稿。": "Japanese culinary culture, craftsmanship and heartfelt hospitality, carried into the next generation. A draft corporate website for OMOTENASHI Inc.",
   "本文へ移動": "Skip to content",
@@ -266,9 +264,15 @@ const englishCopy = {
   "入力内容の確認": "Review your enquiry",
   "確認用フォームのため、送信はされていません。": "This is a preview form. Your enquiry has not been sent.",
   "入力内容を修正する": "Edit your enquiry",
-  "種類": "Enquiry type"
+  "種類": "Enquiry type",
+  "株式会社 Omotenashiからのお知らせ・広告メールの配信を希望する": "I would like to receive news and promotional emails from Omotenashi Inc.",
+  "配信を希望しなくても、お問い合わせや採用応募ができます。": "Receiving promotional emails is optional and is not required to make an enquiry or apply for a job.",
+  "お知らせ・広告メール": "News and promotional emails",
+  "配信を希望する": "Yes, I would like to receive emails",
+  "配信を希望しない": "No, I do not wish to receive emails"
 };
-let currentLanguage = 'ja';
+/* english-copy:end */
+const currentLanguage = document.documentElement.lang === 'en' ? 'en' : 'ja';
 const originalText = new WeakMap();
 const originalAttributes = new WeakMap();
 function translate(text){return currentLanguage === 'en' ? (englishCopy[text] ?? text) : text;}
@@ -289,37 +293,26 @@ function localize(root){
     for(const [attr,source] of Object.entries(originalAttributes.get(element)))element.setAttribute(attr,translate(source));
   }
 }
+// Language links work without JavaScript; preserve enquiry context when switching.
 const languageSelector = document.querySelector('.site-language');
-const originalTitle = document.title;
-const description = document.querySelector('meta[name="description"]');
-const originalDescription = description.content;
-function setLanguage(language){
-  if(!['ja','en'].includes(language))return;
-  currentLanguage=language;
-  document.documentElement.lang=language;
-  if(hero)hero.lang=language;
-  localize(document.body);
-  document.title=translate(originalTitle);
-  description.content=translate(originalDescription);
-  document.querySelector('[property="og:title"]').content=document.title;
-  document.querySelector('[property="og:description"]').content=description.content;
-  document.querySelector('[property="og:locale"]').content=language==='en'?'en_US':'ja_JP';
-  for(const link of document.querySelectorAll('a[href]')){
-    const href=link.getAttribute('href');
-    if(!/^(index|company|recruit|business|partnership|contact|preview|preview-company|preview-recruit|preview-business|preview-partnership|preview-contact)\.html(?:[?#]|$)/.test(href))continue;
-    const url=new URL(href,location.href);
-    if(language==='en')url.searchParams.set('lang','en');else url.searchParams.delete('lang');
-    link.setAttribute('href',url.pathname.split('/').pop()+url.search+url.hash);
+if(languageSelector){
+  for(const link of languageSelector.querySelectorAll('a[data-language]')){
+    const url=new URL(link.getAttribute('href'),location.href);
+    const params=new URLSearchParams(location.search);
+    for(const key of ['kind','store'])if(params.has(key))url.searchParams.set(key,params.get(key));
+    url.hash=location.hash;
+    link.href=url.href;
   }
-  for(const option of languageSelector.querySelectorAll('button'))option.setAttribute('aria-pressed',String(option.dataset.language===language));
-  const menu=document.querySelector('.menu-toggle');
-  menu.setAttribute('aria-label',translate(menu.getAttribute('aria-expanded')==='true'?'メニューを閉じる':'メニューを開く'));
+  // Preserve previously shared ?lang=en links while making /en/ the permanent route.
+  const requestedLanguage=new URLSearchParams(location.search).get('lang');
+  const destination=languageSelector.querySelector('a[data-language="'+(requestedLanguage==='en'?'en':'ja')+'"]');
+  if(['ja','en'].includes(requestedLanguage)&&requestedLanguage!==currentLanguage&&destination){
+    location.replace(destination.href);
+  }else if(requestedLanguage){
+    const cleanURL=new URL(location.href);cleanURL.searchParams.delete('lang');
+    history.replaceState(null,'',cleanURL.href);
+  }
 }
-languageSelector.hidden=false;
-languageSelector.addEventListener('click',event=>{
-  const option=event.target.closest('[data-language]');
-  if(option)setLanguage(option.dataset.language);
-});
 
 // Observe the center of each block, not its first pixel entering the screen.
 const revealTargets = [...document.querySelectorAll('[data-reveal]')];
@@ -397,9 +390,15 @@ function setupContact(kind,store){
   form.addEventListener('submit',event=>{
     event.preventDefault();
     const values=document.querySelector('#confirmation-values');values.replaceChildren();
-    for(const [key,label] of [['kind','種類'],['store','希望店舗'],['name','お名前'],['company','会社名'],['email','メールアドレス'],['phone','電話番号'],['message','お問い合わせ内容']]){
+    for(const [key,label] of [['kind','種類'],['store','希望店舗'],['name','お名前'],['company','会社名'],['email','メールアドレス'],['phone','電話番号'],['message','お問い合わせ内容'],['marketingConsent','お知らせ・広告メール']]){
       if(key==='store'&&form.elements.store.disabled)continue;
-      const row=document.createElement('div');const dt=document.createElement('dt');const dd=document.createElement('dd');dt.textContent=label;dd.textContent=form.elements[key].value||(key==='store'?'未定・相談したい':'—');if(!['kind','store'].includes(key))dd.setAttribute('data-keep-language','');row.append(dt,dd);values.append(row);
+      const row=document.createElement('div');const dt=document.createElement('dt');const dd=document.createElement('dd');
+      dt.textContent=label;
+      dd.textContent=key==='marketingConsent'
+        ? (form.elements.marketingConsent.checked?'配信を希望する':'配信を希望しない')
+        : form.elements[key].value||(key==='store'?'未定・相談したい':'—');
+      if(!['kind','store','marketingConsent'].includes(key))dd.setAttribute('data-keep-language','');
+      row.append(dt,dd);values.append(row);
     }
     localize(values);
     form.hidden=true;confirmation.hidden=false;confirmation.focus();confirmation.scrollIntoView({block:'start',behavior:'instant'});
@@ -413,5 +412,3 @@ if(document.querySelector('#contact-form')){
   const params=new URLSearchParams(location.search);
   setupContact(kinds[params.get('kind')],stores[params.get('store')]);
 }
-
-if(new URLSearchParams(location.search).get("lang")==="en")setLanguage("en");

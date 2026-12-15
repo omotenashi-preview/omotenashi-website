@@ -13,8 +13,15 @@
   <meta property="og:description" content="株式会社 Omotenashiのお問い合わせ窓口。事業承継・M&amp;A、出店物件、その他のご相談と、採用情報への窓口をご案内します。">
   <meta property="og:locale" content="ja_JP">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=f5a47b3323">
-  <script src="site.js?v=be2cdbd2fc" defer></script>
+  <link rel="stylesheet" href="styles.css?v=7f9ff18454">
+  <script src="site.js?v=c759d8ada4" defer></script>
+<!-- seo:start -->
+  <link rel="canonical" href="https://omote-nashi.info/contact.html">
+  <link rel="alternate" hreflang="ja" href="https://omote-nashi.info/contact.html">
+  <link rel="alternate" hreflang="en" href="https://omote-nashi.info/en/contact.html">
+  <link rel="alternate" hreflang="x-default" href="https://omote-nashi.info/contact.html">
+  <meta property="og:url" content="https://omote-nashi.info/contact.html">
+<!-- seo:end -->
 </head>
 <body class="contact-page">
   <a class="skip-link" href="#main">本文へ移動</a>
@@ -23,7 +30,7 @@
     <nav class="desktop-nav" aria-label="メインナビゲーション">
       <a href="index.html#philosophy">私たちの想い</a><a href="index.html#brands">ブランド</a><a href="business.html">事業内容</a><a href="recruit.html">採用情報</a><a href="partnership.html">M&amp;A・物件募集</a><a href="company.html">会社概要</a>
     </nav>
-    <div class="site-language" role="group" aria-label="表示言語 / Language" hidden><button type="button" data-language="ja" aria-pressed="true" aria-label="日本語" lang="ja">JP</button><span aria-hidden="true">/</span><button type="button" data-language="en" aria-pressed="false" aria-label="English" lang="en">EN</button></div>
+    <div class="site-language" role="group" aria-label="Language"><a href="contact.html" data-language="ja" hreflang="ja" lang="ja" aria-label="日本語" aria-current="true">JP</a><span aria-hidden="true">/</span><a href="en/contact.html" data-language="en" hreflang="en" lang="en" aria-label="English">EN</a></div>
     <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
   </header>
   <nav id="mobile-nav" class="mobile-nav" aria-label="モバイルナビゲーション" hidden>
@@ -43,6 +50,8 @@
       <label for="contact-email">メールアドレス<span>必須</span></label><input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254">
       <label for="contact-phone">電話番号<span class="optional-label">任意</span></label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
       <label for="contact-message">お問い合わせ内容<span>必須</span></label><textarea id="contact-message" name="message" rows="7" required minlength="10" maxlength="4000" aria-describedby="message-help"></textarea><small id="message-help">10文字以上、4,000文字以内でご入力ください。</small>
+      <label class="contact-checkbox" for="contact-marketing"><input id="contact-marketing" name="marketingConsent" type="checkbox" value="yes" aria-describedby="marketing-help" data-consent-version="marketing-2026-12-14"><span class="contact-checkbox-text">株式会社 Omotenashiからのお知らせ・広告メールの配信を希望する<span class="optional-label">任意</span></span></label>
+      <small id="marketing-help">配信を希望しなくても、お問い合わせや採用応募ができます。</small>
       <p class="contact-data-note">入力内容はこの画面内での確認にのみ使用し、外部への送信・保存は行いません。</p><button class="solid-button" type="submit">入力内容を確認する</button>
     </form>
     <div id="form-confirmation" hidden tabindex="-1"><h3>入力内容の確認</h3><dl class="detail-list" id="confirmation-values"></dl><p class="form-notice" role="status">確認用フォームのため、送信はされていません。</p><button class="outline-button" id="edit-form" type="button">入力内容を修正する</button></div>
