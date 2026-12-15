@@ -7,15 +7,43 @@
 - 編集・履歴: ローカルと既存GitHubリポジトリ `omotenashi-preview/omotenashi-website`。
 - 公開: さくらのドメインに割り当てた公開フォルダへ、公開用ファイルだけを転送。
 - `.git`、接続情報、下書き、元JPEG、制作スクリプトは公開フォルダへ置かない。
-- GitHub Pagesは確認用として継続し、検索除外を強制。さくらへの自動転送は未設定。
+- GitHub Pagesは確認用として継続し、検索除外を強制。
+- `main`へのpushで `sakura.yml` が検証・公開用ZIPを作成。初回接続設定後、さくらへ自動転送する。
 
-## 配置先（確認待ち）
+## 配置先（確認済み）
 
-ユーザーが作成したフォルダの正確なパスと、ドメインに割り当てた公開フォルダの一致を確認する。
-PCの既存SSH接続名 `sakura` が今回のサーバーかどうかも確認する。
-ホスト・ユーザー・鍵はPCのSSH設定で管理し、リポジトリには保存しない。
+- ホスト: `www1627.sakura.ne.jp`、ユーザー: `lifeisart`（ユーザー確認済み）。
+- 配置先: `/home/lifeisart/www/omote-nashi.info/`（ファイルマネージャーの画像で作成済みと確認）。ドメイン割り当ては初回HTTPS照合で確認する。
+- ホスト公開鍵はPCの既存 `known_hosts` から `.github/sakura_known_hosts` に固定。鍵が変われば接続を停止する。
+- 秘密鍵はGitに含めない。GitHubにはデプロイ専用の鍵を登録する。
 
-## 更新手順
+## 初回接続設定
+
+このチャットのコマンド環境ではSSHの名前解決とGitHub設定APIへの接続に制限があるため、以下はユーザーのMacのターミナルで一度実行する。
+
+```sh
+bash /Users/shuheifujie/omotenashi-website/scripts/setup_sakura_deploy.sh
+```
+
+前提: GitHub CLIでログイン済みで対象リポジトリの設定権限があること、既存の `~/.ssh/id_ed25519` でさくらへ接続できること。失敗時はその時点で停止し、エラーを確認してから再実行する。
+
+スクリプトは公開フォルダ・rsyncの存在を確認し、専用鍵 `~/.ssh/omotenashi_deploy_ed25519` を作成する。公開鍵を既存の `authorized_keys` に追記して接続確認後、秘密鍵をリポジトリSecret `SAKURA_OMOTENASHI_SSH_KEY` へ標準入力で登録。Variable `SAKURA_OMOTENASHI_DEPLOY_ENABLED=true` を設定し、初回ワークフローを実行する。鍵本文は画面に出さない。専用鍵の転送・エージェント転送・TTYは無効にするが、サーバー上では `lifeisart` の権限で実行される。
+
+接続設定前はビルドのみ実行し、デプロイはスキップされる。自動反映が有効になったかはGitHub Actionsの `deploy` ジョブと正式URLの照合結果で判断する。設定ファイルの追加だけでは接続・公開完了ではない。
+
+## 自動更新
+
+`main`へpush → テスト → コミットごとの公開用ZIP生成 → 公開フォルダのバックアップ → rsync転送 → HTTPSで全ファイルのハッシュ照合。
+
+- バックアップ: `/home/lifeisart/omotenashi-deploy-backups/<コミットID>-<実行ID>-<試行回数>/site-before/`。公開フォルダ外に保存する。
+- 公開フォルダと配下にシンボリックリンクがある場合は転送しない。自動削除は行わない。
+- ファイル更新は一括のアトミック切替ではない。転送・照合の失敗時にはActionsが失敗となるため、状況を確認して再実行またはバックアップから復旧する。
+- 成功時のみ `omotenashi-deploy-backups/last-successful.json` に公開したコミットとハッシュを記録する。
+- バックアップは自動削除しない。運用時に容量を確認して保存世代数を決める。
+- 一時停止はGitHubのVariable `SAKURA_OMOTENASHI_DEPLOY_ENABLED` を `false` にする。再開後、Actionsで手動実行できる。
+- 元に戻す場合は変更を `git revert` してpushする。削除が必要なファイルは確認して別途対応する。
+
+## 手動転送を使う場合
 
 1. 日本語 `dist/*.html` と `translations/en.json`、共通CSS・JSを編集。
 2. `npm run build`、`npm test`、`npm run check` を実行し、ブラウザで変更箇所を確認。
@@ -33,4 +61,6 @@ PCの既存SSH接続名 `sakura` が今回のサーバーかどうかも確認�
 - フォームは受付準備中。送信・保存はまだ行わず、電話を案内する。
 - 専用窓口メールとフォーム接続先の確定後、プライバシーポリシーを公開して送受信を検証する。
 - `site-config.json` の `indexable` は現在false。公開確認・受付準備の完了後、trueへ変更して再ビルド・公開する。
-- 自動デプロイを追加する場合は、接続方式・対象フォルダを確定し、秘密鍵等はGitHubのSecretsで管理する。
+- 自動デプロイは初回接続設定待ち。専用鍵の作成・登録と実サーバーへの転送は、現時点では未実施。
+
+設定の参照: [さくらのSSH公開鍵認証](https://help.sakura.ad.jp/rs/2804/)、[GitHub ActionsのSecrets](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets)。

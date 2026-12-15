@@ -1,0 +1,49 @@
+name: Deploy website to Sakura
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sakura-production
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test bilingual build and JavaScript
+        run: |
+          python3 -m unittest discover -s tests
+          node --check dist/site.js
+      - name: Package committed release
+        run: |
+          python3 package_server.py
+          cp -R ".releases/$GITHUB_SHA" "$RUNNER_TEMP/sakura-release"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sakura-release
+          path: ${{ runner.temp }}/sakura-release/
+          if-no-files-found: error
+          retention-days: 30
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && vars.SAKURA_OMOTENASHI_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: sakura-release
+          path: ${{ runner.temp }}/sakura-release/
+      - name: Back up, upload and verify HTTPS files
+        env:
+          SAKURA_OMOTENASHI_SSH_KEY: ${{ secrets.SAKURA_OMOTENASHI_SSH_KEY }}
+        run: bash scripts/deploy_sakura.sh "$RUNNER_TEMP/sakura-release"
