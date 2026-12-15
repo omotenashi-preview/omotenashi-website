@@ -105,17 +105,19 @@ def language_links(filename, language):
             f'<a href="{english}" data-language="en" hreflang="en" lang="en" aria-label="English"{active_en}>EN</a></div>')
 
 
-def page_url(base, filename, language):
+def page_url(base, filename, language, clean_urls=False):
+    if clean_urls and filename != 'index.html':
+        filename = filename.removesuffix('.html')
     path = ('' if language == 'ja' else 'en/') + ('' if filename == 'index.html' else filename)
     return base + path
 
 
-def seo(html, filename, language, base, indexable):
+def seo(html, filename, language, base, indexable, clean_urls=False):
     html = SEO_BLOCK.sub('\n', html)
     html = re.sub(r'<meta name="robots" content="[^"]*">',
                   '<meta name="robots" content="' + ('index,follow' if indexable else 'noindex,nofollow') + '">', html)
     if base:
-        ja, en = (page_url(base, filename, lang) for lang in ['ja', 'en'])
+        ja, en = (page_url(base, filename, lang, clean_urls) for lang in ['ja', 'en'])
         own = en if language == 'en' else ja
         block = ('<!-- seo:start -->\n'
                  f'  <link rel="canonical" href="{own}">\n'
@@ -128,7 +130,7 @@ def seo(html, filename, language, base, indexable):
     return html
 
 
-def build(output, base='', indexable=False):
+def build(output, base='', indexable=False, clean_urls=False):
     if base:
         url = urlsplit(base)
         if url.scheme != 'https' or not url.hostname or url.query or url.fragment or url.username or url.password:
@@ -155,12 +157,12 @@ def build(output, base='', indexable=False):
         html = re.sub(r'(?<=href=")styles\.css(?:\?[^"\s]*)?', 'styles.css?v=' + css_hash, html)
         html = re.sub(r'(?<=src=")site\.js(?:\?[^"\s]*)?', 'site.js?v=' + js_hash, html)
         html = re.sub(r'<div class="site-language".*?</div>', lambda _: language_links(source.name, 'ja'), html, flags=re.S)
-        (output / source.name).write_text(seo(html, source.name, 'ja', base, indexable))
+        (output / source.name).write_text(seo(html, source.name, 'ja', base, indexable, clean_urls))
         parser = EnglishHTML(copy)
         parser.feed(html)
         english = ''.join(parser.parts)
         english = re.sub(r'<div class="site-language".*?</div>', lambda _: language_links(source.name, 'en'), english, flags=re.S)
-        (output / 'en' / source.name).write_text(seo(english, source.name, 'en', base, indexable))
+        (output / 'en' / source.name).write_text(seo(english, source.name, 'en', base, indexable, clean_urls))
         missing.update(parser.missing)
     if missing:
         raise ValueError('Missing English translations:\n' + '\n'.join(sorted(missing)))
@@ -173,7 +175,7 @@ def build(output, base='', indexable=False):
         for source in pages:
             for language in ['ja', 'en']:
                 item = ET.SubElement(tree, '{' + namespace + '}url')
-                ET.SubElement(item, '{' + namespace + '}loc').text = page_url(base, source.name, language)
+                ET.SubElement(item, '{' + namespace + '}loc').text = page_url(base, source.name, language, clean_urls)
         ET.indent(tree)
         sitemap.write_bytes(ET.tostring(tree, encoding='utf-8', xml_declaration=True))
         robots += 'Sitemap: ' + base + 'sitemap.xml\n'

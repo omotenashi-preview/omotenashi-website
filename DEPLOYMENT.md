@@ -1,5 +1,7 @@
 # さくらのレンタルサーバーへの公開
 
+**2026年12月15日: 本番公開先をCloudflare Pagesへ変更。以下は予備の旧手順です。さくら用ワークフローのpushトリガーは停止しており、初回接続・転送も未完了です。現在の手順は [CLOUDFLARE.md](CLOUDFLARE.md) を参照してください。**
+
 正式URL: https://omote-nashi.info/
 
 ## 管理方法

@@ -70,6 +70,8 @@
 
 ## 公開
 
+本番公開先はCloudflare Pagesへ変更。会社別アカウント「株式会社 Omotenashi」を作成済みです。Git連携・ビルド設定・残作業は [CLOUDFLARE.md](CLOUDFLARE.md) を参照してください。さくらへのpush時の自動転送は停止しています。
+
 確認用公開URL: https://omotenashi-preview.github.io/omotenashi-website/
 
 GitHub: https://github.com/omotenashi-preview/omotenashi-website
@@ -78,7 +80,7 @@ GitHub: https://github.com/omotenashi-preview/omotenashi-website
 
 **ユーザーがアップロードを依頼した時だけcommit・pushします。通常の編集では公開しません。** 2026年12月10日、現時点の6ページと情報整理を共有用にアップロードする指示を受領。
 
-GitHub Actionsはmainへのpush時に日英ページ生成・ビルド検証・構文確認を行い、`dist/`を確認用GitHub Pagesへ配信します。確認用は正式サイトの検索設定にかかわらず検索除外します。さくら用ワークフローも追加済みで、初回接続設定後は同じpushから本番へ自動転送します。設定手順と現在の制限は `DEPLOYMENT.md` を参照してください。
+GitHub Actionsはmainへのpush時に日英ページ生成・ビルド検証・構文確認を行い、`dist/`を確認用GitHub Pagesへ配信します。確認用は正式サイトの検索設定にかかわらず検索除外します。本番はCloudflare PagesとのGit連携を設定中です。
 
 ## 2026年12月10日・公開前の情報整理
 
