@@ -72,7 +72,9 @@
 
 本番公開先はCloudflare Pagesへ変更。会社別アカウント「株式会社 Omotenashi」を作成済みです。Git連携・ビルド設定・残作業は [CLOUDFLARE.md](CLOUDFLARE.md) を参照してください。さくらへのpush時の自動転送は停止しています。
 
-確認用公開URL: https://omotenashi-preview.github.io/omotenashi-website/
+Cloudflare確認URL: https://omotenashi-website.pages.dev/
+
+従来のGitHub Pages確認URL: https://omotenashi-preview.github.io/omotenashi-website/
 
 GitHub: https://github.com/omotenashi-preview/omotenashi-website
 
@@ -80,7 +82,7 @@ GitHub: https://github.com/omotenashi-preview/omotenashi-website
 
 **ユーザーがアップロードを依頼した時だけcommit・pushします。通常の編集では公開しません。** 2026年12月10日、現時点の6ページと情報整理を共有用にアップロードする指示を受領。
 
-GitHub Actionsはmainへのpush時に日英ページ生成・ビルド検証・構文確認を行い、`dist/`を確認用GitHub Pagesへ配信します。確認用は正式サイトの検索設定にかかわらず検索除外します。本番はCloudflare PagesとのGit連携を設定中です。
+GitHub Actionsはmainへのpush時に日英ページ生成・ビルド検証・構文確認を行い、`dist/`を確認用GitHub Pagesへ配信します。確認用は正式サイトの検索設定にかかわらず検索除外します。Cloudflare PagesもGit連携が完了し、mainへのpushでテスト・ビルド・自動公開します。正式ドメインは未接続で、現在は検索除外を維持しています。
 
 ## 2026年12月10日・公開前の情報整理
 
@@ -117,7 +119,7 @@ GitHub Actionsはmainへのpush時に日英ページ生成・ビルド検証・�
 - 言語を切り替えると別ページに移動します。入力途中の氏名・メール・本文は保存しません。問い合わせ種別と店舗名はリンクに引き継ぎます。
 - JavaScriptの有無それぞれで英語6ページ、問い合わせ確認・修正、旧URL、相互言語リンクを確認。`npm test` はプレビュー出力・正式URL出力・設定漏れを検証します。
 - ユーザー方針: フォーム接続はサーバーのドメイン反映後。利用目的は問い合わせ対応・採用対応に加えて広告メール配信。情報の共有は社内担当者と運用委託先のみ。個人情報の相談窓口は専用メールとし、アドレスの指定を待っています。
-- この準備作業はまだcommit・pushしていません。正式ドメイン／本番サーバーには未反映です。
+- この準備作業はcommit・push済みで、Cloudflareの確認URLへ反映済みです。正式ドメインは未接続です。
 
 ## プライバシーポリシーと配信同意の準備
 
