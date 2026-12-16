@@ -29,7 +29,7 @@
 - ヒーローは手元写真1枚。初回表示と一度だけの緩やかなズームアウト。本文の表示演出と合わせて動きを減らす設定に対応します。
 - 鮨 玄の内装はユーザー提供の `naikan-kuro.jpg`。トップと採用ページに掲載しています。
 - 全ページのヘッダー・フッターのロゴは「株式会社 Omotenashi」。会社名表記と統一しています。英字は同梱のCormorant Garamond（500）、字間0.02em。
-- 正式公開前のため `noindex,nofollow` を維持しています。ページタイトル・説明・OGの基本情報を全ページに設定し、会社概要にはOrganizationの構造化データを追加。正式ドメイン入力後はcanonical・hreflang・og:url・サイトマップをビルドで生成します。共有画像（og:image）は別途準備が必要です。
+- 正式ドメイン公開用の検索設定を有効化済みです（DNS・接続の反映待ち）。Pagesの確認URLはHTTPヘッダー、GitHub Pagesは専用ビルドで検索除外しています。ページタイトル・説明・OGの基本情報を全ページに設定し、会社概要にはOrganizationの構造化データを追加。canonical・hreflang・og:url・サイトマップはビルドで生成します。共有画像（og:image）は別途準備が必要です。
 
 ## 後日必要な情報・設定
 
@@ -37,7 +37,7 @@
 2. 問い合わせ受付にあたっての個人情報の取り扱い方針。運用確認後に案内・同意欄を設けます。現状では未確定の取り扱いや保管期間を約束していません。
 3. 理念・紹介文の先方確認。未提供の実績、対応地域、物件条件、対応時間、返信期限は追加していません。
 4. 求人サイトの「株式会社SaTice」と「株式会社 Omotenashi」の関係。掲載情報の確認元はユーザー指定の求人URLです。
-5. 正式ドメイン・公開先情報。検索に出す方針は2026年12月14日に確認済み。正式公開時に検索設定・共有画像等を整えます。
+5. 正式ドメイン `omote-nashi.info` のDNS反映とCloudflare Pagesへの接続・HTTPS確認。共有画像は別途準備します。
 6. 鮨 玄の公式サイト・予約先は用意され次第更新します。内観写真は2026年12月10日に提供済み。
 
 ## 採用の確認元
@@ -113,7 +113,7 @@ GitHub Actionsはmainへのpush時に日英ページ生成・ビルド検証・�
 
 - 日本語のHTML: `dist/*.html`。英訳: `translations/en.json`。英語の `dist/en/*.html` は生成ファイルです。
 - `npm run build` は外部ライブラリ不要のPython 3で英語本文・title・description・画像説明を静的HTMLとして出力します。
-- `site-config.json` の `base_url` は正式サイトのHTTPS URL、`indexable` は検索掲載の許可。2026年12月15日に正式URLを `https://omote-nashi.info/` に設定。SSL適用・本番公開の確認前のため `indexable` はfalseです。
+- `site-config.json` の `base_url` は正式サイトのHTTPS URL、`indexable` は検索掲載の許可。2026年12月15日に正式URLを `https://omote-nashi.info/` に設定。2026年12月16日の公開承認で `indexable` をtrueに変更（ドメインの反映・公開確認は未完了）。
 - 正式URL入力後は、各ページ自身を指すcanonical、ja/en/x-defaultの相互hreflang、og:url、日英URLのサイトマップ、robots.txtのサイトマップ案内を生成します。
 - `indexable: true` は正式公開時だけ設定。URL未入力では検索許可ビルドが失敗します。テスト用URLは本番ファイルに書き込みません。
 - 言語を切り替えると別ページに移動します。入力途中の氏名・メール・本文は保存しません。問い合わせ種別と店舗名はリンクに引き継ぎます。
