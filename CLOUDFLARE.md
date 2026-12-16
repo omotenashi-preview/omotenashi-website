@@ -5,7 +5,7 @@
 - Cloudflareアカウント: 株式会社 Omotenashi（2026年12月15日作成、無料枠）。
 - GitHub: `omotenashi-preview/omotenashi-website`。
 - 本番ブランチ: `main`。
-- 正式ドメイン: `omote-nashi.info`。DNS・ネームサーバーの切り替えはまだ行っていない。
+- 正式ドメイン: `omote-nashi.info`。2026年12月16日19:28 JSTにネームサーバー変更を申請済み。反映・Pages接続待ち。
 - Pagesプロジェクト: `omotenashi-website`（2026年12月15日作成・初回公開成功）。
 - 確認URL: https://omotenashi-website.pages.dev/
 - GitHub連携: 対象リポジトリだけを許可。`main`へのpushでテスト・ビルド・自動公開する。
@@ -23,13 +23,31 @@ Python 3.9以上とNode.jsを使用する。外部Pythonパッケージやnpmパ
 
 `build_cloudflare.py` は既存の日本語HTML・英訳から日英12ページを生成し、Cloudflare Pagesの仕様に合わせてcanonical・hreflang・サイトマップ・内部リンクを拡張子なしのURLにする。`404.html`を別途生成し、存在しないURLがトップページとして表示される動作を防ぐ。ローカル・GitHub Pages向けの `dist/` は変更しない。
 
-`main`以外は検索除外し、正式ドメインのcanonicalやサイトマップを生成しない。本番の検索掲載は `site-config.json` の `indexable` に従う。現在は公開準備中のためfalse。
+`main`以外は検索除外し、正式ドメインのcanonicalやサイトマップを生成しない。Pagesの本番・ブランチ用サブドメインには `_headers` で `X-Robots-Tag: noindex` を設定する。本番の検索掲載は `site-config.json` の `indexable` に従う。現在は公開準備中のためfalse。
 
 ## 公開までの残り
 
-1. 正式ドメイン接続前にDNS・メール用レコードを確認する。さくらのメールを利用する場合、その設定を引き継ぐ。
-2. 問い合わせ送信先と専用メールを確定し、プライバシーポリシー・送受信テストを完了する。
-3. 正式公開時に検索を有効化。Pages側のサブドメインの検索除外も確認する。
+1. Cloudflareでネームサーバーの反映を確認し、Pagesへ `omote-nashi.info` を接続する。現在のapex Aはさくらを参照しており、Pagesへの接続処理で置き換える。`www` の接続・転送も確認する。
+2. HTTPS・日英ページ・画像・フォーム準備中表示を実ドメインで確認し、`site-config.json` の `indexable` をtrueにしてGit経由で公開する。
+3. 正式ドメインは検索可能、Pagesの確認URLはレスポンスヘッダーで検索除外されることを確認する。
+
+問い合わせフォームは受付準備中のままWebを先行公開する方針を、2026年12月16日にユーザーが承認。メール確定はサイト公開の条件ではない。専用メール・フォームの送信接続・プライバシーポリシー公開・送受信テストは後続作業。
+
+## 独自ドメインの切り替え（2026年12月16日）
+
+会社用Cloudflareアカウントに追加済みのFreeプランのゾーンを使用。19:28 JSTにお名前.com Naviでネームサーバー変更を送信し、「お手続きが完了しました」を確認した。Cloudflareは反映待ち。PagesはDNS移管完了までapexの登録を受け付けないため、カスタムドメインの登録はまだ未完了。
+
+- 変更前: `ns1.dns.ne.jp` / `ns2.dns.ne.jp`
+- 変更申請済み: `dylan.ns.cloudflare.com` / `stevie.ns.cloudflare.com`
+- 現在のA: `omote-nashi.info` → `219.94.192.37`（Pages接続時に変更予定）
+- CNAME `www` → `omote-nashi.info`（接続・転送を確認予定）
+- CNAME `ftp` / `mail` → `www1627.sakura.ne.jp`、DNS onlyへ変更済み
+- MX `omote-nashi.info` → `www1627.sakura.ne.jp`、優先度10へ変更済み
+- TXT: SPF `v=spf1 a:www1627.sakura.ne.jp mx ~all`、既存のGoogleサイト確認レコードを維持
+
+Webの切り替えでメール・FTPがPagesへ向かないよう、既存さくらサービスの参照先を分離した。現在 `@omote-nashi.info` メールは未使用とユーザー確認済み。今後Google Workspaceを使う見込みだが、契約・受信先は未確定。Google Workspace確定後、管理画面が指定する所有権確認・MX・SPF・DKIM等を設定し実送受信を確認する。Googleのメール設定はまだ行っていない。
+
+サイト生成のrobots.txtを維持するためBot Preference Syncをオフにし、任意のShare site and page insightsもオフにした。検索・エージェント等のアクセス設定は既定のAllow。実ドメイン公開確認まではサイト側のnoindexを維持する。
 
 ## 初回公開の確認
 

@@ -19,6 +19,13 @@ def build_pages(output, preview=False):
             return 'href="' + (prefix or './') if filename == 'index' else 'href="' + prefix + filename
         html = re.sub(r'href="((?:\.\./)?(?:en/)?)(index|company|recruit|business|partnership|contact)\.html(?=["?#])', link, html)
         path.write_text(html)
+    # Keep all Pages-hosted copies out of search when the custom domain launches.
+    (output / '_headers').write_text('''https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+''')
     # Disable Pages' SPA fallback for nonexistent URLs.
     (output / '404.html').write_text('''<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
