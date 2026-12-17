@@ -386,9 +386,64 @@ function setupContact(kind,store){
   }
   form.elements.kind.addEventListener('change',updateRecruitFields);
   updateRecruitFields();
+  const edit=document.querySelector('#edit-form');
+  const status=confirmation.querySelector('[role="status"]');
+  const notice=document.querySelector('#form-notice');
+  const english=currentLanguage==='en';
+  const formId=form.dataset.formspree;
+  let payload;
+  let sending=false;
+  let reviewMessage=status.textContent;
+  if(formId && location.hostname==='omote-nashi.info'){
+    notice.textContent=english?'Review your details before sending.':'入力内容をご確認のうえ、確認画面で送信してください。';
+    form.querySelector('.contact-data-note').textContent=english
+      ? 'Formspree processes and stores your submission so we can respond to your enquiry.'
+      : 'お問い合わせへの対応のため、送信内容はフォームサービス「Formspree」を経由し、同サービスに保存されます。';
+    reviewMessage=english?'Ready to send your enquiry?':'この内容で送信しますか？';
+    const send=document.createElement('button');
+    send.type='button';
+    send.className='solid-button';
+    send.textContent=english?'Send enquiry':'この内容で送信する';
+    edit.after(' ',send);
+    send.addEventListener('click',async()=>{
+      if(sending || !payload)return;
+      sending=send.disabled=edit.disabled=true;
+      status.textContent=english?'Sending…':'送信中です…';
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),20000);
+      try{
+        const response=await fetch('https://formspree.io/f/'+formId,{
+          method:'POST',body:payload,headers:{Accept:'application/json'},signal:controller.signal
+        });
+        if(!response.ok || (await response.json()).ok===false)throw new Error('Submission failed');
+        payload=null;
+        form.reset();
+        confirmation.querySelector('h3').textContent=english?'Enquiry received':'送信が完了しました';
+        document.querySelector('#confirmation-values').replaceChildren();
+        send.remove();
+        edit.remove();
+        notice.hidden=true;
+        status.textContent=english?'Thank you for contacting us.':'お問い合わせありがとうございます。';
+        confirmation.focus();
+      }catch{
+        status.textContent=english
+          ? 'We could not confirm receipt. Your entries are still here. Please try again later or call us.'
+          : '送信完了を確認できませんでした。入力内容はこの画面に残っています。時間をおいて再度お試しいただくか、お電話でお問い合わせください。';
+      }finally{
+        clearTimeout(timeout);
+        sending=send.disabled=edit.disabled=false;
+      }
+    });
+  }
   form.hidden=false;
   form.addEventListener('submit',event=>{
     event.preventDefault();
+    if(form.hidden)return;
+    status.textContent=reviewMessage;
+    payload=new FormData(form);
+    payload.set('language',currentLanguage);
+    payload.set('marketingConsent',form.elements.marketingConsent.checked?'yes':'no');
+    payload.set('consentVersion',form.elements.marketingConsent.dataset.consentVersion);
     const values=document.querySelector('#confirmation-values');values.replaceChildren();
     for(const [key,label] of [['kind','種類'],['store','希望店舗'],['name','お名前'],['company','会社名'],['email','メールアドレス'],['phone','電話番号'],['message','お問い合わせ内容'],['marketingConsent','お知らせ・広告メール']]){
       if(key==='store'&&form.elements.store.disabled)continue;
@@ -403,7 +458,7 @@ function setupContact(kind,store){
     localize(values);
     form.hidden=true;confirmation.hidden=false;confirmation.focus();confirmation.scrollIntoView({block:'start',behavior:'instant'});
   });
-  document.querySelector('#edit-form').addEventListener('click',()=>{confirmation.hidden=true;form.hidden=false;form.elements.kind.focus();});
+  edit.addEventListener('click',()=>{payload=null;confirmation.hidden=true;form.hidden=false;form.elements.kind.focus();});
 }
 
 if(document.querySelector('#contact-form')){

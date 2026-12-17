@@ -9,6 +9,9 @@ from build_site import ROOT, build
 
 def build_pages(output, preview=False):
     config = json.loads((ROOT / 'site-config.json').read_text())
+    form_id = '' if preview else config.get('formspree_id', '')
+    if form_id and not re.fullmatch('[a-zA-Z0-9]+', form_id):
+        raise ValueError('Invalid Formspree form ID')
     build(output, '' if preview else config['base_url'],
           False if preview else config['indexable'], clean_urls=True)
     for path in output.rglob('*.html'):
@@ -18,6 +21,8 @@ def build_pages(output, preview=False):
             prefix, filename = match.groups()
             return 'href="' + (prefix or './') if filename == 'index' else 'href="' + prefix + filename
         html = re.sub(r'href="((?:\.\./)?(?:en/)?)(index|company|recruit|business|partnership|contact)\.html(?=["?#])', link, html)
+        if form_id and path.name == 'contact.html':
+            html = html.replace('id="contact-form"', f'id="contact-form" data-formspree="{form_id}"')
         path.write_text(html)
     # Keep all Pages-hosted copies out of search when the custom domain launches.
     (output / '_headers').write_text('''https://:project.pages.dev/*

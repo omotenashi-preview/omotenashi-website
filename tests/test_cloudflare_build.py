@@ -3,12 +3,28 @@ import contextlib
 import io
 import tempfile
 import unittest
+from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
 import build_cloudflare
 
 
 class CloudflareBuildTests(unittest.TestCase):
+    def test_formspree_only_on_production_contact_pages(self):
+        with tempfile.TemporaryDirectory() as directory, contextlib.redirect_stdout(io.StringIO()):
+            output = Path(directory) / 'public'
+            with patch.object(build_cloudflare, 'json') as config:
+                config.loads.return_value = dict(base_url='https://omote-nashi.info/', indexable=True)
+                for form_id, preview in [('', False), ('testonly', True), ('testonly', False)]:
+                    config.loads.return_value['formspree_id'] = form_id
+                    build_cloudflare.build_pages(output, preview=preview)
+                    enabled = sorted(str(p.relative_to(output)) for p in output.rglob('*.html')
+                                     if 'data-formspree=' in p.read_text())
+                    self.assertEqual(enabled, ['contact.html', 'en/contact.html'] if form_id and not preview else [])
+                config.loads.return_value['formspree_id'] = 'invalid/id'
+                with self.assertRaises(ValueError):
+                    build_cloudflare.build_pages(output)
+
     def test_clean_urls_and_real_not_found_page(self):
         with tempfile.TemporaryDirectory() as directory, contextlib.redirect_stdout(io.StringIO()):
             output = Path(directory) / 'public'
