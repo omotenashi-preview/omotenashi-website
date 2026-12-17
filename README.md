@@ -29,7 +29,7 @@
 - ヒーローは手元写真1枚。初回表示と一度だけの緩やかなズームアウト。本文の表示演出と合わせて動きを減らす設定に対応します。
 - 鮨 玄の内装はユーザー提供の `naikan-kuro.jpg`。トップと採用ページに掲載しています。
 - 全ページのヘッダー・フッターのロゴは「株式会社 Omotenashi」。会社名表記と統一しています。英字は同梱のCormorant Garamond（500）、字間0.02em。
-- 正式ドメイン公開用の検索設定を有効化済みです（DNS・接続の反映待ち）。Pagesの確認URLはHTTPヘッダー、GitHub Pagesは専用ビルドで検索除外しています。ページタイトル・説明・OGの基本情報を全ページに設定し、会社概要にはOrganizationの構造化データを追加。canonical・hreflang・og:url・サイトマップはビルドで生成します。共有画像（og:image）は別途準備が必要です。
+- 2026年12月17日に https://omote-nashi.info/ で正式公開し、検索許可を確認済みです。Pagesの確認URLはHTTPヘッダー、GitHub Pagesは専用ビルドで検索除外しています。ページタイトル・説明・OGの基本情報を全ページに設定し、会社概要にはOrganizationの構造化データを追加。canonical・hreflang・og:url・サイトマップはビルドで生成します。共有画像（og:image）は別途準備が必要です。
 
 ## 後日必要な情報・設定
 
@@ -37,7 +37,7 @@
 2. 問い合わせ受付にあたっての個人情報の取り扱い方針。運用確認後に案内・同意欄を設けます。現状では未確定の取り扱いや保管期間を約束していません。
 3. 理念・紹介文の先方確認。未提供の実績、対応地域、物件条件、対応時間、返信期限は追加していません。
 4. 求人サイトの「株式会社SaTice」と「株式会社 Omotenashi」の関係。掲載情報の確認元はユーザー指定の求人URLです。
-5. 正式ドメイン `omote-nashi.info` のDNS反映とCloudflare Pagesへの接続・HTTPS確認。共有画像は別途準備します。
+5. 共有画像（og:image）の準備。正式ドメインの接続・HTTPS確認は完了済みです。
 6. 鮨 玄の公式サイト・予約先は用意され次第更新します。内観写真は2026年12月10日に提供済み。
 
 ## 採用の確認元
@@ -82,7 +82,7 @@ GitHub: https://github.com/omotenashi-preview/omotenashi-website
 
 **ユーザーがアップロードを依頼した時だけcommit・pushします。通常の編集では公開しません。** 2026年12月10日、現時点の6ページと情報整理を共有用にアップロードする指示を受領。
 
-GitHub Actionsはmainへのpush時に日英ページ生成・ビルド検証・構文確認を行い、`dist/`を確認用GitHub Pagesへ配信します。確認用は正式サイトの検索設定にかかわらず検索除外します。Cloudflare PagesもGit連携が完了し、mainへのpushでテスト・ビルド・自動公開します。正式ドメインは未接続で、現在は検索除外を維持しています。
+GitHub Actionsはmainへのpush時に日英ページ生成・ビルド検証・構文確認を行い、`dist/`を確認用GitHub Pagesへ配信します。確認用は正式サイトの検索設定にかかわらず検索除外します。Cloudflare PagesもGit連携が完了し、mainへのpushでテスト・ビルド・自動公開します。正式ドメインは接続済みで検索許可、確認URLは検索除外を維持しています。
 
 ## 2026年12月10日・公開前の情報整理
 
@@ -113,13 +113,13 @@ GitHub Actionsはmainへのpush時に日英ページ生成・ビルド検証・�
 
 - 日本語のHTML: `dist/*.html`。英訳: `translations/en.json`。英語の `dist/en/*.html` は生成ファイルです。
 - `npm run build` は外部ライブラリ不要のPython 3で英語本文・title・description・画像説明を静的HTMLとして出力します。
-- `site-config.json` の `base_url` は正式サイトのHTTPS URL、`indexable` は検索掲載の許可。2026年12月15日に正式URLを `https://omote-nashi.info/` に設定。2026年12月16日の公開承認で `indexable` をtrueに変更（ドメインの反映・公開確認は未完了）。
+- `site-config.json` の `base_url` は正式サイトのHTTPS URL、`indexable` は検索掲載の許可。2026年12月15日に正式URLを `https://omote-nashi.info/` に設定。2026年12月16日の公開承認で `indexable` をtrueに変更（12月17日にドメイン接続・HTTPS公開確認完了）。
 - 正式URL入力後は、各ページ自身を指すcanonical、ja/en/x-defaultの相互hreflang、og:url、日英URLのサイトマップ、robots.txtのサイトマップ案内を生成します。
 - `indexable: true` は正式公開時だけ設定。URL未入力では検索許可ビルドが失敗します。テスト用URLは本番ファイルに書き込みません。
 - 言語を切り替えると別ページに移動します。入力途中の氏名・メール・本文は保存しません。問い合わせ種別と店舗名はリンクに引き継ぎます。
 - JavaScriptの有無それぞれで英語6ページ、問い合わせ確認・修正、旧URL、相互言語リンクを確認。`npm test` はプレビュー出力・正式URL出力・設定漏れを検証します。
 - ユーザー方針: フォーム接続はサーバーのドメイン反映後。利用目的は問い合わせ対応・採用対応に加えて広告メール配信。情報の共有は社内担当者と運用委託先のみ。個人情報の相談窓口は専用メールとし、アドレスの指定を待っています。
-- この準備作業はcommit・push済みで、Cloudflareの確認URLへ反映済みです。正式ドメインは未接続です。
+- この準備作業はcommit・push済みで、Cloudflareの確認URLへ反映済みです。12月17日に正式ドメインへ接続し公開確認済みです。
 
 ## プライバシーポリシーと配信同意の準備
 
